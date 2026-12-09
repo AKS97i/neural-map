@@ -3,7 +3,7 @@
 [![Native plugin checks](https://github.com/AKS97i/neural-map/actions/workflows/validate.yml/badge.svg)](https://github.com/AKS97i/neural-map/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f4f444.svg)](LICENSE)
 
-### See your coding agent think in signals.
+### See what Claude Code is doing without leaving the conversation.
 
 A **native Claude Code activity pane** with a cyberpunk HUD, live tool signals,
 context tracking and switchable color themes. No browser tab, local web server,
@@ -37,7 +37,7 @@ echo '{"colorPreset":"night-city","skin":"cyberpunk","motion":"reduced","theme":
 ```
 
 Start a **new session**. The pane opens automatically. Type `/neural-map` to reopen
-it. If you already use lot-map, disable it for the session to avoid two maps.
+it. If another activity pane is open, disable that pane to avoid duplicate maps.
 
 For a terminal-only install:
 
@@ -67,6 +67,18 @@ The context ring shows the usage reported by Claude, including compaction.
 | Night City | Netrunner | Arasaka |
 | --- | --- | --- |
 | ![Night City](docs/night-city.png) | ![Netrunner](docs/netrunner.png) | ![Arasaka](docs/arasaka.png) |
+
+## Is Claude Code still working?
+
+Start with the active station. A running action with an elapsed time is a cue to
+check what that action is waiting on, not a reason to restart the session. A
+completed signal means that an operation ended, not that your task succeeded.
+
+If the same area keeps lighting up, open the corresponding tool calls in the
+conversation and compare their inputs and results. Repeated file activity can be
+different files being read, or retries that produce no new result. Only the
+underlying calls tell you which. Before interrupting, also check whether another
+action or agent is still running.
 
 ## Themes and motion
 
@@ -132,8 +144,7 @@ screenshot of your setup. Please remove private names and paths before sharing.
 Neural Map is a visual fork of [lot-map](https://github.com/alexeyw/lot-map) by
 **Aleksei Volodin**. Its event engine, classification, native pane integration and
 existing regression tests come from lot-map 0.9.0. This project adds the angular
-HUD, color presets and a persistent native theme switcher. Please support the
-original project too.
+HUD, color presets and a persistent native theme switcher.
 
 MIT licensed. The original copyright and license are retained in [LICENSE](LICENSE).
 Cyberpunk 2077 is an aesthetic reference; this project uses no game assets and is
